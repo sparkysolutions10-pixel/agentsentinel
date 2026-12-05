@@ -78,4 +78,5 @@ export declare class SentinelEngine {
     evaluate(context: ToolCallContext, options?: EvaluateOptions): Promise<EvaluationResult>;
 }
 export * from './crypto/index.js';
+export * from './web3/address_poisoning_guard.js';
 //# sourceMappingURL=index.d.ts.map

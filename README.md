@@ -11,8 +11,6 @@
 [![Good First Issues](https://img.shields.io/github/issues/sparkysolutions10-pixel/agentsentinel/good%20first%20issue?color=purple&label=good%20first%20issues)](https://github.com/sparkysolutions10-pixel/agentsentinel/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
 [![Sponsor](https://img.shields.io/badge/💖_Sponsor-Multi--Rail_Funding-ff69b4?style=flat)](https://github.com/sparkysolutions10-pixel/agentsentinel#--sponsorship--multi-rail-backing)
 [![Security: OWASP Top 10](https://img.shields.io/badge/OWASP%20LLM-ASI01--ASI05%20Defense-red)](https://owasp.org/www-project-top-10-for-large-language-model-applications/)
-[![Quantitative Edition](https://img.shields.io/badge/Quantitative_&_HFT-Sub--500µs_Circuit_Breakers-0A84FF?logo=target&logoColor=white)](AGENTSENTINEL_QUANT_WHITE-PAPER.md)
-[![Global Institutional Playbook](https://img.shields.io/badge/Institutional_Playbook-Wall_St_%7C_London_%7C_Web3_%7C_APAC-gold)](PITCH_DECK_GLOBAL_QUANT_FUNDS.md)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0008--2818--6579-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0008-2818-6579)
 [![Product Hunt](https://img.shields.io/badge/Product_Hunt-Scheduled_Launch-DA552F?logo=producthunt&logoColor=white)](https://www.producthunt.com/products/agentsentinel/agentsentinel/prelaunch)
 [![Live Website](https://img.shields.io/badge/🌐_Live_Web_Portal-AgentSentinel_SaaS-00f2fe?style=flat&logo=googlechrome&logoColor=white)](https://getagentsentinel.com/)
@@ -22,16 +20,9 @@
 
 **Languages:** [English](README.md) | [हिन्दी (Hindi)](docs/i18n/README.hi.md) | [Español (Spanish)](docs/i18n/README.es.md)
 
-> 📈 **QUANTITATIVE & HFT EDITION FOR ALGORITHMIC TRADING DESKS**  
-> Protect autonomous AI trading swarms from reflexive cascading liquidations, runaway execution loops, and catastrophic market slippage. Benchmarked at sub-millisecond (**< 500µs**) deterministic AST interception.  
-> 📄 [**Read Institutional Quant Whitepaper**](AGENTSENTINEL_QUANT_WHITE-PAPER.md) • 🌐 [**Global B2B Quant Playbook**](PITCH_DECK_GLOBAL_QUANT_FUNDS.md) • ⚖️ SEC Rule 15c3-5 & MiFID II RTS 6 Compliant
-
----
-
 > [!TIP]
-> 🚀 **Deploying AI Agents or Quant Swarms in Production?**  
-> Protect your infrastructure against prompt injection, database purges, and runaway fund loss with zero-trust AST circuit breakers.  
-> 🔗 [**Book a 15-Minute Private Pilot / Demo**](mailto:sparkysolutions10@gmail.com?subject=AgentSentinel%20Enterprise%20Pilot%20Inquiry) • 💻 **Run Live Interactive Exploit Demo:** `npm run demo` • 💬 **Direct Channel:** sparkysolutions10@gmail.com
+> Protect your infrastructure against prompt injection, database purges, Soroban fee/rent abuse, and runaway fund loss with zero-trust AST circuit breakers.
+> 💻 **Run Live Interactive Demo:** `npm run demo` • 💬 **Security Contact:** sparkysolutions10@gmail.com
 ---
 
 <div align="center">
@@ -262,16 +253,12 @@ quantGuard.registerRule(createSorobanFeeSurgeGuardRule({
   enableUint32OverflowProtection: true  // Prevent uint32 simulation crashes
 }));
 
-// Intercept tool call before order reaches exchange socket
+// Intercept tool call before execution
 const audit = await quantGuard.evaluate(tradeOrderToolContext);
 if (audit.verdict === Verdict.BLOCK) {
   console.error('🚨 Order blocked by circuit breaker:', audit.violations[0].reason);
 }
 ```
-
-For full technical specifications, architecture diagrams, and institutional licensing, consult:
-- 📄 [**Institutional Quantitative Whitepaper**](AGENTSENTINEL_QUANT_WHITE-PAPER.md)
-- 🌐 [**Global B2B Quant Pitch Playbook**](PITCH_DECK_GLOBAL_QUANT_FUNDS.md)
 
 ---
 

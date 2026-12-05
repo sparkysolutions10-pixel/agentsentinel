@@ -30,38 +30,6 @@ export interface RemoteServerMetrics {
     globalDailyFreeRequestsCount: number;
     globalDailyFreeCap: number;
 }
-export interface GrowthConfig {
-    system_name: string;
-    version: string;
-    target_product: string;
-    landing_url: string;
-    mcp_sse_url: string;
-    pacing_mode: 'STEALTH' | 'BALANCED' | 'HYPER';
-    pacing_profiles: Record<string, {
-        name: string;
-        interval_minutes_min: number;
-        interval_minutes_max: number;
-        jitter_factor: number;
-        max_posts_per_day: number;
-        description: string;
-    }>;
-    utm_parameters: Record<string, string>;
-    webhooks: Record<string, string>;
-    auto_dispatch_enabled: boolean;
-    last_run_timestamp: string | null;
-    next_run_timestamp?: string | null;
-}
-export interface GrowthLedgerItem {
-    dispatch_id: string;
-    timestamp: string;
-    campaign_id: string;
-    campaign_title: string;
-    confidence_score: number;
-    cta_url: string;
-    platforms: Record<string, any>;
-    merkle_sha256: string;
-    webhook_results?: Record<string, any>;
-}
 export declare class AgentSentinelRemoteSseServer {
     private server;
     private readonly sessions;
@@ -73,14 +41,6 @@ export declare class AgentSentinelRemoteSseServer {
     private lastDailyResetTimestamp;
     private readonly GLOBAL_DAILY_FREE_CAP;
     private readonly processedWebhookEvents;
-    private readonly growthAdminSecret;
-    private growthTimer;
-    private readonly growthEngineDir;
-    private readonly growthLedgerPath;
-    private readonly growthConfigPath;
-    private growthConfig;
-    private growthLedger;
-    private swarmData;
     constructor();
     /**
      * Loads persisted API keys from disk.
@@ -151,37 +111,5 @@ export declare class AgentSentinelRemoteSseServer {
      * Returns metadata and health status for API consumers and health probes.
      */
     getServerInfo(): Record<string, unknown>;
-    /**
-     * Loads growth engine configuration, simulation results, and live dispatch ledger.
-     */
-    private loadGrowthData;
-    /**
-     * Persists growth configuration and ledger to disk.
-     */
-    private saveGrowthData;
-    /**
-     * Validates admin access for growth dashboard and trigger endpoints.
-     */
-    private verifyGrowthAdmin;
-    /**
-     * SentinelPacer: Computes next execution delay with anti-ban Poisson jitter.
-     */
-    private calculateNextIntervalMinutes;
-    /**
-     * Initializes the 24/7 background autonomous pacer supervisor loop.
-     */
-    private initGrowthSupervisor;
-    /**
-     * Safely posts JSON payload to external webhooks (Discord, Slack, Make/Zapier, etc.).
-     */
-    private dispatchWebhook;
-    /**
-     * Executes a single multi-channel marketing campaign cycle.
-     */
-    triggerGrowthCycle(): Promise<GrowthLedgerItem>;
-    /**
-     * Renders a Dark Luxury Material 3 authentication prompt for /admin/growth.
-     */
-    private getAdminAuthPromptHtml;
 }
 //# sourceMappingURL=remote_sse_server.d.ts.map
